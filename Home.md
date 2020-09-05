@@ -14,4 +14,11 @@ do
 done
 done
 
-
+******Gvcf2vcf******
+# -R   /projects/redser2/genomes/Polar_Bear/Ursus_maritimus_jun2019.fasta
+# /projects/redser3-notbackedup/projects/00.WMS/WMS.brunoBear.BLK.vcf
+# awk '{if($2>=100000) print $1}' /projects/redser2/genomes/Polar_Bear/Ursus_maritimus_jun2019.fasta.fai >100K.list
+for i in `cat 100K_undo.list`
+do
+java -Xmx250g -Djava.io.temdir=~/00.genotypeVCF/temp -jar ./GenomeAnalysisTK.jar -T GenotypeGVCFs -o WMS.${i}.vcf -nt 24  -R   ~/Ursus_maritimus_jun2019.fasta -L ${i} \
+--variant xxx.gvcf.gz
